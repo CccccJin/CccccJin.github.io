@@ -165,13 +165,15 @@ function ServoClaw() {
       <rect x="18" y="-25" width="23" height="50" fill="url(#arm-cap)" />
       {[-1, 1].map(side => (
         <g key={side} transform={`scale(1 ${side})`}>
-          <path fill="white" d="M17 9L38 5L82 32L116 29L148 16L155 30L122 48L80 53L37 30L17 28Z" />
-          <path className="arm-fine" d="M35 17L80 43L119 38L143 27M84 33V52M117 31L121 47" />
-          <path fill="url(#arm-hatch)" d="M125 25L147 15L143 8L122 18Z" />
+          <g className="servo-finger">
+            <path fill="white" d="M17 9L38 5L82 32L116 29L148 16L155 30L122 48L80 53L37 30L17 28Z" />
+            <path className="arm-fine" d="M35 17L80 43L119 38L143 27M84 33V52M117 31L121 47" />
+            <path fill="url(#arm-hatch)" d="M125 25L147 15L143 8L122 18Z" />
+            <circle cx="93" cy="43" r="3" />
+            <circle cx="111" cy="41" r="3" />
+          </g>
           <circle cx="31" cy="17" r="9" fill="white" />
           <circle cx="31" cy="17" r="4" />
-          <circle cx="93" cy="43" r="3" />
-          <circle cx="111" cy="41" r="3" />
         </g>
       ))}
     </g>
@@ -187,7 +189,6 @@ function ServoArm() {
         <path d="M15 215A244 244 0 0 0 345 547M24 589A177 177 0 0 0 291 505" strokeDasharray="5 7" />
       </g>
       <g transform="translate(242 125)"><Sweep radius={107} angle={18} /></g>
-      <g transform="translate(110 354)"><Sweep radius={91} angle={-61} /></g>
       <g transform="translate(242 125)">
         <g transform="rotate(-57)">
           <path fill="white" d="M0-44H64L91-34H195V34H91L64 44H0Z" />
@@ -195,6 +196,7 @@ function ServoArm() {
           <rect x="60" y="-15" width="120" height="30" rx="8" fill="url(#arm-hatch)" />
         </g>
         <g className="forearm">
+          <g transform="translate(-132 229)"><Sweep radius={91} angle={-61} /></g>
           <g transform="rotate(120)">
             <g fill="none">
               <path d="M15-33C75-125 171-13 247-40Q289-58 312-16" />
@@ -211,13 +213,15 @@ function ServoArm() {
             ))}
           </g>
           <g transform="translate(-132 229)">
-            <g transform="rotate(75)">
-              <path d="M0-33H46L60-27H88V27H60L46 33H0Z" fill="url(#arm-tube)" />
-              <path d="M43-33V33M54-29V29M63-27V27" className="arm-fine" />
-            </g>
-            <g transform="translate(23 85)">
-              <g transform="rotate(112)"><ServoClaw /></g>
-              <Bearing radius={29} />
+            <g className="servo-elbow">
+              <g transform="rotate(75)">
+                <path d="M0-33H46L60-27H88V27H60L46 33H0Z" fill="url(#arm-tube)" />
+                <path d="M43-33V33M54-29V29M63-27V27" className="arm-fine" />
+              </g>
+              <g transform="translate(23 85)">
+                <g className="servo-wrist"><ServoClaw /></g>
+                <Bearing radius={29} />
+              </g>
             </g>
             <rect x="-42" y="-39" width="84" height="78" rx="9" fill="white" transform="rotate(30)" />
             <Bearing radius={35} />

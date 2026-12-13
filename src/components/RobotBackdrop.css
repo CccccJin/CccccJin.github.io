@@ -58,16 +58,32 @@
 .arm-guides { stroke-width: 1; stroke: var(--arm-guides); }
 .arm-accent { stroke: var(--arm-accent); stroke-width: 3; }
 
+/* The same resting pose is used on small screens and with reduced motion. */
+.servo .forearm { transform: rotate(6deg); }
+.servo-elbow { transform: rotate(-19deg); }
+.servo-wrist { transform: rotate(62deg); }
+.servo-finger {
+  /* Both fingers use the same pivot in their mirrored local coordinates. */
+  transform-origin: 31px 17px;
+  transform: rotate(2deg);
+}
+
 @supports (animation-timeline: scroll()) {
   @media (min-width: 1180px) and (prefers-reduced-motion: no-preference) {
     .arm-layout .elbow,
-    .arm-layout .forearm,
     .arm-layout .workpiece,
-    .arm-layout .jaw {
+    .arm-layout .jaw,
+    .servo .forearm,
+    .servo-elbow,
+    .servo-wrist,
+    .servo-finger {
       animation: arm-reach ease-in-out both;
       animation-timeline: scroll(root);
     }
-    .arm-layout .forearm { animation-name: arm-swing; }
+    .servo .forearm { animation-name: servo-turn; }
+    .servo-elbow { animation-name: servo-lift; }
+    .servo-wrist { animation-name: servo-present; }
+    .servo-finger { animation-name: servo-open; }
     .arm-layout .workpiece { animation-name: arm-align; }
     .arm-layout .jaw { animation-name: arm-grasp; }
   }
@@ -83,14 +99,29 @@
   0% { transform: rotate(10deg); }
   38%, 100% { transform: rotate(0deg); }
 }
-@keyframes arm-swing {
-  0% { transform: rotate(0deg); }
-  60% { transform: rotate(-9deg); }
-  100% { transform: rotate(4deg); }
-}
 @keyframes arm-grasp {
   0%, 38% { transform: translateY(0); }
   55%, 100% { transform: translateY(-8px); }
+}
+
+/* Lead with the long link. On the return, fold the wrist first to keep
+   the fingertips inside the drawing as the arm comes back. */
+@keyframes servo-turn {
+  46%, 70% { transform: rotate(-20deg); }
+  100% { transform: rotate(-6deg); }
+}
+@keyframes servo-lift {
+  58%, 65% { transform: rotate(35deg); }
+  100% { transform: rotate(-3deg); }
+}
+@keyframes servo-present {
+  62%, 67% { transform: rotate(165deg); }
+  100% { transform: rotate(145deg); }
+}
+@keyframes servo-open {
+  19% { transform: rotate(-2deg); }
+  52%, 67% { transform: rotate(12deg); }
+  100% { transform: rotate(3deg); }
 }
 
 /* Narrower screens have room beside the title or the portrait instead. */
