@@ -6,6 +6,8 @@
   --link: #215d89;
   --link-hover: #954820;
   --line: #dadfe1;
+  --page-max: 928px;
+  --portrait-width: clamp(164px, 49vw, 214px);
   --font: 'Titillium Web', 'Titillium Web Fallback', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --display: 'Iowan Old Style', Georgia, 'Songti SC', 'Noto Serif CJK SC', SimSun, serif;
   --radius: 6px;
@@ -102,7 +104,7 @@ dd {
 
 .page {
   position: relative;
-  width: min(100% - 2 * clamp(20px, 5vw, 56px), 928px);
+  width: min(100% - 2 * clamp(20px, 5vw, 56px), var(--page-max));
   margin: 0 auto;
   padding: 46px 0 32px;
 }
@@ -835,6 +837,10 @@ dt {
 /* ---------------------------------------------------------------------------
    Responsive
 --------------------------------------------------------------------------- */
+@media (max-width: 1179px) {
+  .lang-toggle { top: 5px; }
+}
+
 @media (max-width: 900px) {
   .header-grid {
     grid-template-columns: minmax(214px, 29%) 1fr;
@@ -859,7 +865,6 @@ dt {
 
 @media (max-width: 719px) {
   .page { padding: 48px 0 24px; }
-  .lang-toggle { top: 5px; }
   .masthead h1 {
     font-size: clamp(30px, 8.8vw, 40px);
     margin-bottom: 24px;
@@ -877,7 +882,7 @@ dt {
 
   .header-media img {
     margin-inline: auto;
-    width: clamp(164px, 49vw, 214px);
+    width: var(--portrait-width);
     aspect-ratio: 4 / 5;
     object-fit: cover;
     object-position: center 60%;

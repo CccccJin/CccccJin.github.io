@@ -4,6 +4,7 @@ import { Footer } from './components/Footer'
 import { Gallery } from './components/Gallery'
 import { Header } from './components/Header'
 import { ProjectCard } from './components/ProjectCard'
+import { RobotBackdrop } from './components/RobotBackdrop'
 import { Section } from './components/Section'
 import { news, profile } from './data/profile'
 import { projects } from './data/projects'
@@ -29,6 +30,7 @@ function App() {
 
   return (
     <LocaleContext.Provider value={locale}>
+      <RobotBackdrop />
       <div className="page">
         <button
           type="button"
