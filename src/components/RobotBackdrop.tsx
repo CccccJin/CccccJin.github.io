@@ -92,14 +92,14 @@ function CollaborativeArm() {
         <BearingDetail />
         <SweepDetail />
         <linearGradient id="arm-cap" x2="0.3" y2="1">
-          <stop stopColor="#f8fdff" />
-          <stop offset="1" stopColor="#76bce3" />
+          <stop stopColor="white" />
+          <stop offset="1" stopColor="var(--arm-cap)" />
         </linearGradient>
         <linearGradient id="arm-tube" x2="0" y2="1">
-          <stop stopColor="#d4e7f2" />
+          <stop stopColor="var(--arm-metal)" />
           <stop offset=".32" stopColor="white" />
-          <stop offset=".8" stopColor="#dcecf3" />
-          <stop offset="1" stopColor="#b4d1e2" />
+          <stop offset=".8" stopColor="var(--arm-metal)" />
+          <stop offset="1" stopColor="var(--arm-shadow)" />
         </linearGradient>
         <pattern id="arm-hatch" patternUnits="userSpaceOnUse" width="6" height="6">
           <rect width="6" height="6" stroke="none" fill="white" />
@@ -135,7 +135,7 @@ function CollaborativeArm() {
               of the open arm. Once the jaws close it follows the elbow. */}
           <g className="workpiece" transform="rotate(10)">
             <g transform="translate(186 -95) rotate(80) translate(121.5 0)">
-              <path fill="#32a6df" d="M-12-7L-9-10H9L12-7V7L9 10H-9L-12 7Z" />
+              <path fill="var(--arm-accent)" d="M-12-7L-9-10H9L12-7V7L9 10H-9L-12 7Z" />
               <circle r="4" fill="white" className="arm-fine" />
             </g>
           </g>

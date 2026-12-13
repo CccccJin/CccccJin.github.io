@@ -1,5 +1,14 @@
 /* A technical drawing in the margins of the original white page. */
 .robot-backdrop {
+  /* Graphite on warm white, with copper reserved for the motion details. */
+  --arm-ink: #343536;
+  --arm-guides: #a4a29c;
+  --arm-accent: #bc501d;
+  --arm-cap: #a4a5a4;
+  --arm-metal: #d8d8d6;
+  --arm-shadow: #a1a19f;
+  --arm-grid: #5d564909;
+  --arm-paper: #faf9f7;
   --margin: calc((100% - var(--page-max)) / 2);
   --drawing: min(var(--margin), 42vh, 420px);
   --inset: max(min(11px, var(--margin) * 0.05), (var(--margin) - var(--drawing)) / 2);
@@ -15,8 +24,9 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(#416f8c12 1px, transparent 1px) center / 32px 32px,
-    linear-gradient(90deg, #416f8c12 1px, transparent 1px) center / 32px 32px;
+    linear-gradient(var(--arm-grid) 1px, transparent 1px) center / 32px 32px,
+    linear-gradient(90deg, var(--arm-grid) 1px, transparent 1px) center / 32px 32px,
+    var(--arm-paper);
   mask-image: linear-gradient(to right, black, transparent var(--margin), transparent calc(100% - var(--margin)), black);
 }
 
@@ -26,11 +36,11 @@
   height: auto;
   transform: translateY(-50%);
   fill: none;
-  stroke: #28577e;
+  stroke: var(--arm-ink);
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 2;
-  opacity: 0.46;
+  opacity: 0.38;
 }
 
 .arm-layout.cobot {
@@ -45,8 +55,8 @@
 }
 
 .arm-fine { stroke-width: 1; }
-.arm-guides { stroke-width: 1; stroke: #7fabc7; }
-.arm-accent { stroke: #0685c9; stroke-width: 3; }
+.arm-guides { stroke-width: 1; stroke: var(--arm-guides); }
+.arm-accent { stroke: var(--arm-accent); stroke-width: 3; }
 
 @supports (animation-timeline: scroll()) {
   @media (min-width: 1180px) and (prefers-reduced-motion: no-preference) {
@@ -117,7 +127,7 @@
     top: 50%;
     transform: translateY(-50%);
   }
-  .arm-layout { stroke-width: 2.6; opacity: 0.55; }
+  .arm-layout { stroke-width: 2.6; opacity: 0.47; }
   .arm-fine { stroke-width: 1.5; }
 }
 
