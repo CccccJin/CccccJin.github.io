@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { ui, useLocale } from '../i18n'
 import { profile } from '../data/profile'
 
@@ -5,8 +6,8 @@ function BioEnglish() {
   return (
     <>
       <p>
-        I am a mechatronics engineer working on robotics, embodied AI, and computer vision. I
-        recently completed my Master of Mechatronics Engineering (Research) at the{' '}
+        I am a mechatronics engineer working on robotics, embodied AI, and computer vision.
+        I&nbsp;recently completed my Master of Mechatronics Engineering (Research) at the{' '}
         <a href="https://www.auckland.ac.nz/" target="_blank" rel="noreferrer">
           University of Auckland
         </a>
@@ -35,17 +36,6 @@ function BioEnglish() {
         Fourier diagnostics, and filter calibration on machines that are not allowed to fail.
       </p>
       */}
-      <p>
-        <strong>Goal:</strong> robots and AI systems that keep working outside the demo.
-      </p>
-      <p>
-        <strong>Interests:</strong> robotics, embodied AI, human-robot interaction, computer
-        vision, and practical ML systems.
-      </p>
-      <p>
-        <strong>Currently:</strong> looking for AI/ML, robotics, computer vision, and software
-        engineering roles.
-      </p>
     </>
   )
 }
@@ -54,20 +44,19 @@ function BioChinese() {
   return (
     <>
       <p>
-        我叫何昌劲,是一名机电工程师,主要关注机器人、具身智能与计算机视觉。我在
+        我是何昌劲，一名机电工程师，主要关注机器人、具身智能与计算机视觉。我在
         <a href="https://www.auckland.ac.nz/" target="_blank" rel="noreferrer">
           奥克兰大学
         </a>
-        完成了机电工程研究型硕士,研究方向是情绪感知的人机协作:机械臂与人一起工作时,
-        应当如何调整自己的速度与距离。
+        获得机电工程研究型硕士学位。我的研究关注情绪感知的人机协作，探讨 UR5e 机械臂如何根据人的情绪调整运动速度和协作距离。
       </p>
       <p>
-        读研期间,我有幸在{' '}
+        读研期间，我在{' '}
         <a href="https://at.govt.nz/" target="_blank" rel="noreferrer">
           Auckland Transport
         </a>{' '}
-        实习,参与智能交通场景下 YOLOv8 视觉管线的验证;也在 Cloudcell
-        参与搭建了一个覆盖数百万 ChEMBL 化合物的药物相似性检索平台。
+        实习，验证用于智能交通的 YOLOv8 视觉管线，也在 Cloudcell
+        参与搭建了覆盖数百万种 ChEMBL 化合物的药物相似性检索平台。
       </p>
       {/* Temporarily hidden: pre-New Zealand field service experience.
       <p>
@@ -83,62 +72,57 @@ function BioChinese() {
         滤波器标定。这段经历让我明白,真实环境里的系统远比实验室里的复杂。
       </p>
       */}
-      <p>
-        <strong>目标:</strong>希望做出走出演示环境之后,依然能稳定工作的机器人与 AI 系统。
-      </p>
-      <p>
-        <strong>兴趣:</strong>机器人、具身智能、人机交互、计算机视觉,以及务实的机器学习系统。
-      </p>
-      <p>
-        <strong>现状:</strong>正在寻找 AI/机器学习、机器人、计算机视觉与软件工程方向的机会,
-        欢迎交流。
-      </p>
     </>
   )
 }
 
 export function Header() {
   const locale = useLocale()
+  const chinese = locale === 'zh'
 
   return (
     <header className="masthead">
       <h1>
-        {locale === 'zh' ? (
-          <>
-            {profile.chineseName} <span className="cn-name">「{profile.name}」</span>
-          </>
-        ) : (
-          <>
-            {profile.name} <span className="cn-name">「{profile.chineseName}」</span>
-          </>
-        )}
+        {chinese ? profile.chineseName : profile.name}{' '}
+        <span className="alternate-name" lang={chinese ? 'en' : 'zh-CN'}>
+          「{chinese ? profile.name : profile.chineseName}」
+        </span>
       </h1>
 
       <div className="header-grid">
         <div className="header-media">
           <img
             src={profile.avatarSrc}
-            alt={profile.avatarAlt}
+            alt={profile.avatarAlt[locale]}
             width={560}
             height={746}
             fetchPriority="high"
           />
           <p className="profile-links">
-            {profile.links.map((link, index) => (
-              <span key={link.label.en}>
-                {index === 0 && '| '}
-                <a href={link.href} {...(link.external ? { target: '_blank', rel: 'noreferrer' } : {})}>
-                  {link.label[locale]}
-                </a>
-                {' |'}{' '}
-              </span>
+            {profile.links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                {...(link.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+              >
+                {link.label[locale]}
+              </a>
             ))}
           </p>
         </div>
 
         <div className="bio">
-          {locale === 'zh' ? <BioChinese /> : <BioEnglish />}
-          <p>{ui.emailLine[locale]}</p>
+          <div className="bio-copy">{chinese ? <BioChinese /> : <BioEnglish />}</div>
+          <dl>
+            {profile.details.map(({ label, text }) => (
+              <Fragment key={label.en}>
+                <dt>{label[locale]}</dt>
+                <dd>{text[locale]}</dd>
+              </Fragment>
+            ))}
+            <dt>{ui.email[locale]}</dt>
+            <dd>{profile.email.replace('@', ' [AT] ')}</dd>
+          </dl>
         </div>
       </div>
     </header>

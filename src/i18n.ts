@@ -13,6 +13,7 @@ export function useLocale(): Locale {
 
 /** UI strings that don't belong to any data entry. */
 export const ui = {
+  role: { en: 'Robotics & AI Engineer', zh: '机器人与人工智能工程师' },
   news: { en: 'News', zh: '近况' },
   projects: { en: 'Projects', zh: '项目' },
   gallery: { en: 'Gallery', zh: '相册' },
@@ -25,18 +26,16 @@ export const ui = {
   byTime: { en: 'Time', zh: '时间' },
   lightboxLabel: { en: 'Photo viewer', zh: '照片查看' },
   /** Between a photo's caption and its place, punctuated per language. */
-  captionJoin: { en: ', ', zh: ',' },
+  captionJoin: { en: ', ', zh: '，' },
   close: { en: 'Close', zh: '关闭' },
   previous: { en: 'Previous photo', zh: '上一张' },
   next: { en: 'Next photo', zh: '下一张' },
-  stack: { en: 'Stack:', zh: '技术栈:' },
-  emailLine: {
-    en: 'Email: che917 [AT] aucklanduni.ac.nz',
-    zh: '邮箱:che917 [AT] aucklanduni.ac.nz',
-  },
+  stack: { en: 'Stack', zh: '技术栈' },
+  email: { en: 'Email', zh: '邮箱' },
+  video: { en: 'Demo video', zh: '演示视频' },
   toggleLabel: { en: '中文', zh: 'English' },
   footerDesign: { en: 'Design inspired by', zh: '网页设计参考' },
-  footerSite: { en: 'Jon Barron’s website', zh: 'Jon Barron 的主页' },
+  footerSite: { en: 'Jon Barron', zh: 'Jon Barron 的主页' },
   footerUpdated: { en: 'Last updated', zh: '最后更新' },
 } satisfies Record<string, Localized>
 
@@ -48,7 +47,7 @@ export const count = {
   },
   showMore: {
     en: (batch: number, left: number) => `Show ${batch} more (${left} remaining)`,
-    zh: (batch: number, left: number) => `再看 ${batch} 张(还剩 ${left} 张)`,
+    zh: (batch: number, left: number) => `再看 ${batch} 张（还剩 ${left} 张）`,
   },
   showAllPhotos: {
     en: (n: number) => `Show all ${n} photos`,

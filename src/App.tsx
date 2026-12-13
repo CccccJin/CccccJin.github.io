@@ -5,17 +5,26 @@ import { Gallery } from './components/Gallery'
 import { Header } from './components/Header'
 import { ProjectCard } from './components/ProjectCard'
 import { Section } from './components/Section'
-import { news } from './data/profile'
+import { news, profile } from './data/profile'
 import { projects } from './data/projects'
 
 function App() {
-  const [locale, setLocale] = useState<Locale>(() =>
-    localStorage.getItem('locale') === 'zh' ? 'zh' : 'en',
-  )
+  const [locale, setLocale] = useState<Locale>(() => {
+    try {
+      return localStorage.getItem('locale') === 'zh' ? 'zh' : 'en'
+    } catch {
+      return 'en'
+    }
+  })
 
   useEffect(() => {
     document.documentElement.lang = locale === 'zh' ? 'zh-CN' : 'en'
-    localStorage.setItem('locale', locale)
+    document.title = `${locale === 'zh' ? profile.chineseName : profile.name} — ${ui.role[locale]}`
+    try {
+      localStorage.setItem('locale', locale)
+    } catch {
+      // Language switching also works without persistent storage.
+    }
   }, [locale])
 
   return (
@@ -33,29 +42,27 @@ function App() {
         <Header />
 
         <main>
-          <hr />
-
           <Section id="news" title={ui.news[locale]}>
             <ul className="news-list">
               {news.map((item) => (
                 <li key={`${item.date}-${item.text.en}`}>
-                  [{item.date}] {item.text[locale]}
-                  {item.href && item.linkText && (
-                    <>
-                      {' '}
-                      (
-                      <a href={item.href} target="_blank" rel="noreferrer">
-                        {item.linkText[locale]}
-                      </a>
-                      )
-                    </>
-                  )}
+                  <time dateTime={item.date.split('/').reverse().join('-')}>[{item.date}]</time>
+                  <span>
+                    {item.text[locale]}
+                    {item.href && item.linkText && (
+                      <span className="news-link">
+                        {locale === 'zh' ? '（' : ' ('}
+                        <a href={item.href} target="_blank" rel="noreferrer">
+                          {item.linkText[locale]}
+                        </a>
+                        {locale === 'zh' ? '）' : ')'}
+                      </span>
+                    )}
+                  </span>
                 </li>
               ))}
             </ul>
           </Section>
-
-          <hr />
 
           <Section id="projects" title={ui.projects[locale]}>
             <div className="pub-list">
@@ -64,8 +71,6 @@ function App() {
               ))}
             </div>
           </Section>
-
-          <hr />
 
           <Gallery />
         </main>

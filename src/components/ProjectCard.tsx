@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { ui, useLocale } from '../i18n'
 import type { Project } from '../data/projects'
 import { LazyVideo } from './LazyVideo'
@@ -15,12 +16,14 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <LazyVideo
           src={project.video.src}
           poster={project.video.poster}
-          label={`${project.title[locale]} demo video`}
+          label={`${project.title[locale]} · ${ui.video[locale]}`}
         />
       ) : project.cover ? (
         <img
           className="pub-cover"
           src={project.cover.src}
+          width={project.cover.width}
+          height={project.cover.height}
           alt={project.cover.alt[locale]}
           loading="lazy"
           decoding="async"
@@ -40,25 +43,25 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <p className="pub-tagline">{project.tagline[locale]}</p>
 
         <p className="pub-tech">
-          <strong>{ui.stack[locale]}</strong> {project.tech.join(', ')}
+          <strong>{ui.stack[locale]}</strong>{' '}
+          <span>
+            {project.tech.map((term, i) => (
+              <Fragment key={term}>
+                {i > 0 && (locale === 'zh' ? '、' : ', ')}
+                <span className="tech-term">{term}</span>
+              </Fragment>
+            ))}
+          </span>
         </p>
 
         {(project.links.length > 0 || project.note) && (
           <p className="pub-links">
-            {project.links.map((link, index) => (
-              <span key={link.label.en}>
-                {index > 0 && ' | '}
-                <a href={link.href} target="_blank" rel="noreferrer">
-                  {link.label[locale]}
-                </a>
-              </span>
+            {project.links.map((link) => (
+              <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
+                {link.label[locale]}
+              </a>
             ))}
-            {project.note && (
-              <i className="pub-note">
-                {project.links.length > 0 && ' — '}
-                {project.note[locale]}
-              </i>
-            )}
+            {project.note && <i className="pub-note">{project.note[locale]}</i>}
           </p>
         )}
       </div>

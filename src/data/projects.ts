@@ -19,6 +19,8 @@ export type Project = {
   /** Still demo image shown instead of the generated thumbnail, when there is no video. */
   cover?: {
     src: string
+    width: number
+    height: number
     alt: Localized
   }
   tagline: Localized
@@ -35,7 +37,7 @@ export const allProjects: Project[] = [
   {
     title: {
       en: 'SO-ARM101: Robot Learning from Teleoperation to VLA Fine-Tuning',
-      zh: 'SO-ARM101:从遥操作到 VLA 微调的机器人学习',
+      zh: 'SO-ARM101 · 从遥操作到 VLA 微调',
     },
     thumb: 'SO-ARM101 · VLA',
     hue: 288,
@@ -45,7 +47,7 @@ export const allProjects: Project[] = [
     },
     tagline: {
       en: 'A personal research project building the full robot-learning loop on a real SO-ARM101 arm: teleoperated data collection, imitation learning, VLA fine-tuning, and RL on hardware.',
-      zh: '一个个人研究项目,尝试在一台真实的 SO-ARM101 机械臂上跑通完整的机器人学习闭环:遥操作数据采集、模仿学习、VLA 微调与真机强化学习。',
+      zh: '一项个人研究，尝试在真实的 SO-ARM101 机械臂上跑通完整的机器人学习流程，涵盖遥操作数据采集、模仿学习、VLA 微调与真机强化学习。',
     },
     tech: [
       'LeRobot',
@@ -60,7 +62,7 @@ export const allProjects: Project[] = [
     links: [],
     note: {
       en: 'Personal research project, Mar 2026 – present.',
-      zh: '个人研究项目,2026 年 3 月至今。',
+      zh: '个人研究项目，2026 年 3 月至今。',
     },
   },
   {
@@ -76,7 +78,7 @@ export const allProjects: Project[] = [
     },
     tagline: {
       en: 'A self-improving database of real sell-through and spoilage data, surfaced as ranked, explainable actions.',
-      zh: '一个可自我完善的真实动销与损耗数据库,并将其转化为可排序、可解释的行动建议。',
+      zh: '用真实的动销与损耗数据持续完善数据库，按优先级提供行动建议，并解释每项建议的依据。',
     },
     tech: ['FastAPI', 'SQLite', 'pandas', 'numpy', 'scipy', 'Next.js 16', 'TypeScript'],
     links: [
@@ -99,20 +101,22 @@ export const allProjects: Project[] = [
     hue: 244,
     cover: {
       src: './covers/ur5e.jpg',
+      width: 1280,
+      height: 684,
       alt: {
         en: 'System diagram: facial detection and HRV feed an affect estimator, whose adaptive policy sets the UR5e speed and proximity',
-        zh: '系统框图:面部检测与 HRV 输入情绪估计器,其自适应策略决定 UR5e 的速度与距离',
+        zh: '系统框图中，面部检测与 HRV 数据输入情绪估计器，自适应策略据此调整 UR5e 的速度与距离。',
       },
     },
     tagline: {
       en: 'How should a robot adapt its speed and distance to the human working next to it? A controlled user study on a physical UR5e.',
-      zh: '机械臂与人共同工作时,应当如何调整自己的速度与距离?在真实 UR5e 上开展的对照用户实验。',
+      zh: '机械臂与人共同工作时，应当如何调整自己的速度与距离？在真实 UR5e 上开展的对照用户实验。',
     },
     tech: ['UR5e', 'ROS', 'MoveIt', 'Gazebo', 'Robotiq 85', 'Python', 'R'],
     links: [],
     note: {
       en: "Master's research thesis, University of Auckland — write-up available on request.",
-      zh: '奥克兰大学硕士研究课题,论文可应要求提供。',
+      zh: '奥克兰大学硕士研究课题，论文可应要求提供。',
     },
   },
   {
@@ -143,14 +147,16 @@ export const allProjects: Project[] = [
     hue: 158,
     cover: {
       src: './covers/affordable-fc565db.png',
+      width: 1440,
+      height: 778,
       alt: {
         en: 'ChemSearch landing page with a pearl-and-teal 3D capsule and navigation seamlessly integrated into the same gradient background',
-        zh: 'ChemSearch 新版首页:珍珠白与青绿色三维胶囊,顶部导航与胶囊区域共享连续的渐变背景',
+        zh: 'ChemSearch 首页上的珍珠白与青绿色立体胶囊，顶部导航与胶囊区域共享连续的渐变背景。',
       },
     },
     tagline: {
       en: 'Similarity search over millions of ChEMBL compounds to surface lower-cost alternatives to expensive drugs.',
-      zh: '在数百万 ChEMBL 化合物中进行相似性检索,尝试为昂贵药物找到更平价的替代选项。',
+      zh: '在数百万 ChEMBL 化合物中进行相似性检索，尝试为昂贵药物找到更平价的替代选项。',
     },
     tech: ['FastAPI', 'DuckDB', 'RDKit', 'ChemBERTa', 'React', 'TypeScript', 'Vite'],
     links: [

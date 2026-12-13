@@ -80,7 +80,7 @@ function yearRange(years: number[]): string {
 }
 
 function placeLabel(place: { city: Localized; region: Localized }, locale: Locale): string {
-  return [place.city[locale], place.region[locale]].filter(Boolean).join(', ')
+  return [place.city[locale], place.region[locale]].filter(Boolean).join(ui.captionJoin[locale])
 }
 
 function PlaceCard({
@@ -308,6 +308,8 @@ export function Gallery() {
   }
 
   const startSwipe = (event: ReactTouchEvent) => {
+    // Browsers can skip the synthetic click after a swipe. Keep the next tap.
+    swallowClick.current = false
     if (event.touches.length !== 1) return
     touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }
   }
@@ -377,7 +379,7 @@ export function Gallery() {
                 photo.year === null ? '' : String(photo.year),
               ]
                 .filter(Boolean)
-                .join(', ')
+                .join(ui.captionJoin[locale])
               const spoken = [photo.caption[locale], label]
                 .filter(Boolean)
                 .join(ui.captionJoin[locale])
@@ -477,7 +479,7 @@ export function Gallery() {
               ›
             </button>
 
-            <p className="lightbox-caption">
+            <p className="lightbox-caption" aria-live="polite">
               {shown.position + 1} / {shown.indexes.length}
               {described && ` — ${described}`}
             </p>

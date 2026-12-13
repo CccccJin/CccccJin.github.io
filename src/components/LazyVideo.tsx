@@ -13,6 +13,7 @@ type LazyVideoProps = {
 export function LazyVideo({ src, poster, label }: LazyVideoProps) {
   const ref = useRef<HTMLVideoElement>(null)
   const [active, setActive] = useState(false)
+  const [autoplayBlocked, setAutoplayBlocked] = useState(false)
   const reducedMotion =
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -35,7 +36,7 @@ export function LazyVideo({ src, poster, label }: LazyVideoProps) {
 
   useEffect(() => {
     if (active && !reducedMotion) {
-      ref.current?.play().catch(() => {})
+      ref.current?.play().catch(() => setAutoplayBlocked(true))
     }
   }, [active, reducedMotion])
 
@@ -48,8 +49,8 @@ export function LazyVideo({ src, poster, label }: LazyVideoProps) {
       muted
       loop
       playsInline
-      preload="none"
-      controls={reducedMotion}
+      preload={reducedMotion ? 'metadata' : 'none'}
+      controls={active && (reducedMotion || autoplayBlocked)}
       aria-label={label}
     />
   )
