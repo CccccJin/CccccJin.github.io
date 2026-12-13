@@ -1,4 +1,4 @@
-/* A technical drawing in the margins of the original white page. */
+/* A mechanical arm and Ponyu share the margins of the page. */
 .robot-backdrop {
   /* Graphite on warm white, with copper reserved for the motion details. */
   --arm-ink: #343536;
@@ -30,9 +30,9 @@
   mask-image: linear-gradient(to right, black, transparent var(--margin), transparent calc(100% - var(--margin)), black);
 }
 
-.arm-layout {
+.arm-layout,
+.ponyu {
   position: absolute;
-  width: var(--drawing);
   height: auto;
   transform: translateY(-50%);
   fill: none;
@@ -40,52 +40,41 @@
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 2;
-  opacity: 0.38;
 }
 
 .arm-layout.cobot {
+  width: var(--drawing);
   right: calc(100% - var(--margin) + var(--inset));
   top: 39%;
+  opacity: 0.38;
 }
 
-.arm-layout.servo {
-  left: calc(100% - var(--margin) + var(--inset));
-  top: 61%;
-  mask-image: linear-gradient(transparent, black 14%);
+.ponyu {
+  right: max(0px, (var(--margin) - var(--drawing)) / 2);
+  width: min(var(--margin), var(--drawing));
+  top: 57%;
+  opacity: 0.56;
 }
+
+.ponyu .arm-guides { opacity: 0.65; }
+.ponyu-toy { transform: rotate(8deg); }
 
 .arm-fine { stroke-width: 1; }
 .arm-guides { stroke-width: 1; stroke: var(--arm-guides); }
 .arm-accent { stroke: var(--arm-accent); stroke-width: 3; }
-
-/* The same resting pose is used on small screens and with reduced motion. */
-.servo .forearm { transform: rotate(6deg); }
-.servo-elbow { transform: rotate(-19deg); }
-.servo-wrist { transform: rotate(62deg); }
-.servo-finger {
-  /* Both fingers use the same pivot in their mirrored local coordinates. */
-  transform-origin: 31px 17px;
-  transform: rotate(2deg);
-}
 
 @supports (animation-timeline: scroll()) {
   @media (min-width: 1180px) and (prefers-reduced-motion: no-preference) {
     .arm-layout .elbow,
     .arm-layout .workpiece,
     .arm-layout .jaw,
-    .servo .forearm,
-    .servo-elbow,
-    .servo-wrist,
-    .servo-finger {
+    .ponyu-toy {
       animation: arm-reach ease-in-out both;
       animation-timeline: scroll(root);
     }
-    .servo .forearm { animation-name: servo-turn; }
-    .servo-elbow { animation-name: servo-lift; }
-    .servo-wrist { animation-name: servo-present; }
-    .servo-finger { animation-name: servo-open; }
     .arm-layout .workpiece { animation-name: arm-align; }
     .arm-layout .jaw { animation-name: arm-grasp; }
+    .ponyu-toy { animation-name: ponyu-tap; }
   }
 }
 
@@ -104,24 +93,12 @@
   55%, 100% { transform: translateY(-8px); }
 }
 
-/* Lead with the long link. On the return, fold the wrist first to keep
-   the fingertips inside the drawing as the arm comes back. */
-@keyframes servo-turn {
-  46%, 70% { transform: rotate(-20deg); }
-  100% { transform: rotate(-6deg); }
-}
-@keyframes servo-lift {
-  58%, 65% { transform: rotate(35deg); }
-  100% { transform: rotate(-3deg); }
-}
-@keyframes servo-present {
-  62%, 67% { transform: rotate(165deg); }
-  100% { transform: rotate(145deg); }
-}
-@keyframes servo-open {
-  19% { transform: rotate(-2deg); }
-  52%, 67% { transform: rotate(12deg); }
-  100% { transform: rotate(3deg); }
+/* The copper part drops onto the paw and springs back up. */
+@keyframes ponyu-tap {
+  0% { transform: rotate(8deg); animation-timing-function: ease-in; }
+  46%, 53% { transform: rotate(-36deg); animation-timing-function: ease-out; }
+  88% { transform: rotate(12deg); animation-timing-function: ease-in; }
+  100% { transform: rotate(8deg); }
 }
 
 /* Narrower screens have room beside the title or the portrait instead. */
@@ -138,9 +115,15 @@
     top: 48%;
     transform: translateY(-50%) rotate(90deg);
   }
-  .arm-layout.servo {
-    top: 65%;
-    transform: translateY(-50%) rotate(75deg);
+  .ponyu { opacity: 0.67; }
+}
+
+/* Centre the kitten between the name and the language switch. */
+@media (719px < width <= 1179px) {
+  .ponyu {
+    top: 48%;
+    width: 80px;
+    right: calc(25% - 91px);
   }
 }
 
@@ -154,11 +137,11 @@
     mask-image: linear-gradient(transparent, black 15%, black 85%, transparent);
   }
   .arm-layout.cobot,
-  .arm-layout.servo {
+  .ponyu {
     top: 50%;
     transform: translateY(-50%);
   }
-  .arm-layout { stroke-width: 2.6; opacity: 0.47; }
+  .arm-layout.cobot { stroke-width: 2.6; opacity: 0.47; }
   .arm-fine { stroke-width: 1.5; }
 }
 

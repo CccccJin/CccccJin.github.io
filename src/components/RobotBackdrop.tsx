@@ -85,6 +85,15 @@ function ParallelGripper() {
   )
 }
 
+function CopperPart() {
+  return (
+    <>
+      <path fill="var(--arm-accent)" d="M-12-7L-9-10H9L12-7V7L9 10H-9L-12 7Z" />
+      <circle r="4" fill="white" className="arm-fine" />
+    </>
+  )
+}
+
 function CollaborativeArm() {
   return (
     <svg className="arm-layout cobot" viewBox="0 0 332 708" focusable="false">
@@ -135,8 +144,7 @@ function CollaborativeArm() {
               of the open arm. Once the jaws close it follows the elbow. */}
           <g className="workpiece" transform="rotate(10)">
             <g transform="translate(186 -95) rotate(80) translate(121.5 0)">
-              <path fill="var(--arm-accent)" d="M-12-7L-9-10H9L12-7V7L9 10H-9L-12 7Z" />
-              <circle r="4" fill="white" className="arm-fine" />
+              <CopperPart />
             </g>
           </g>
           <g transform="rotate(-43)"><LinkTube length={204} width={46} /></g>
@@ -158,77 +166,23 @@ function CollaborativeArm() {
   )
 }
 
-function ServoClaw() {
+function Ponyu() {
   return (
-    <g>
-      <path d="M0-32L40-32L48-24V24L40 32H0Z" fill="white" />
-      <rect x="18" y="-25" width="23" height="50" fill="url(#arm-cap)" />
-      {[-1, 1].map(side => (
-        <g key={side} transform={`scale(1 ${side})`}>
-          <g className="servo-finger">
-            <path fill="white" d="M17 9L38 5L82 32L116 29L148 16L155 30L122 48L80 53L37 30L17 28Z" />
-            <path className="arm-fine" d="M35 17L80 43L119 38L143 27M84 33V52M117 31L121 47" />
-            <path fill="url(#arm-hatch)" d="M125 25L147 15L143 8L122 18Z" />
-            <circle cx="93" cy="43" r="3" />
-            <circle cx="111" cy="41" r="3" />
-          </g>
-          <circle cx="31" cy="17" r="9" fill="white" />
-          <circle cx="31" cy="17" r="4" />
-        </g>
-      ))}
-    </g>
-  )
-}
-
-function ServoArm() {
-  return (
-    <svg className="arm-layout servo" viewBox="0 0 332 708" focusable="false">
+    <svg className="ponyu" viewBox="0 0 332 480" focusable="false">
       <g className="arm-guides">
-        <path d="M12 354H319M110 148V537M22 125H332M117 438H330M242 19V612" strokeDasharray="14 5 2 5" />
-        <path d="M105 125H115M110 120V130M57 464H83M70 451V477M303 354V125M296 132L310 118M296 361L310 347" />
-        <path d="M15 215A244 244 0 0 0 345 547M24 589A177 177 0 0 0 291 505" strokeDasharray="5 7" />
+        <path d="M26 117H315M128 416V454M282 392V454M14 422H320" strokeDasharray="15 5 2 5" />
+        <path d="M110 422H307M112 416L100 428M303 416L291 428M267 72H285M276 63V81" />
+        <path d="M96 10A166 166 0 0 0 128 253M255 148A152 152 0 0 1 240 402" strokeDasharray="4 6" />
       </g>
-      <g transform="translate(242 125)"><Sweep radius={107} angle={18} /></g>
-      <g transform="translate(242 125)">
-        <g transform="rotate(-57)">
-          <path fill="white" d="M0-44H64L91-34H195V34H91L64 44H0Z" />
-          <path className="arm-fine" d="M20-34H65L90-24H190M20 34H65L90 24H190M74-39V39M84-36V36" />
-          <rect x="60" y="-15" width="120" height="30" rx="8" fill="url(#arm-hatch)" />
-        </g>
-        <g className="forearm">
-          <g transform="translate(-132 229)"><Sweep radius={91} angle={-61} /></g>
-          <g transform="rotate(120)">
-            <g fill="none">
-              <path d="M15-33C75-125 171-13 247-40Q289-58 312-16" />
-              <path d="M18-30C78-117 171-8 247-34Q288-51 307-13" />
-            </g>
-            <path fill="white" d="M0-43H53L83-30H191L218-40H265V40H218L191 30H83L53 43H0Z" />
-            <path className="arm-fine" d="M40-35H55L80-23H195L219-32H242M40 35H55L80 23H195L219 32H242" />
-            <path d="M62-10L78-15H194L211-10V10L194 15H78L62 10Z" fill="url(#arm-hatch)" />
-            <path className="arm-fine" d="M98-30V30M105-30V30M173-30V30M180-30V30" />
-            {[52, 219].map(x => (
-              <g key={x} transform={`translate(${x})`}>
-                <circle cy="-23" r="3" /><circle cy="23" r="3" />
-              </g>
-            ))}
-          </g>
-          <g transform="translate(-132 229)">
-            <g className="servo-elbow">
-              <g transform="rotate(75)">
-                <path d="M0-33H46L60-27H88V27H60L46 33H0Z" fill="url(#arm-tube)" />
-                <path d="M43-33V33M54-29V29M63-27V27" className="arm-fine" />
-              </g>
-              <g transform="translate(23 85)">
-                <g className="servo-wrist"><ServoClaw /></g>
-                <Bearing radius={29} />
-              </g>
-            </g>
-            <rect x="-42" y="-39" width="84" height="78" rx="9" fill="white" transform="rotate(30)" />
-            <Bearing radius={35} />
+      <image href="./ponyu.webp" x="64" y="90" width="240" height="360" />
+      {/* Rotate around the centre of the guide arc. At -36° the part
+          reaches the tip of Ponyu's raised paw. */}
+      <g transform="translate(223 117)">
+        <g className="ponyu-toy">
+          <g transform="translate(-166 0)">
+            <CopperPart />
           </g>
         </g>
-        <rect x="-52" y="-50" width="104" height="100" rx="11" transform="rotate(30)" fill="white" />
-        <Bearing radius={46} />
       </g>
     </svg>
   )
@@ -238,7 +192,7 @@ export function RobotBackdrop() {
   return (
     <div className="robot-backdrop" aria-hidden="true">
       <CollaborativeArm />
-      <ServoArm />
+      <Ponyu />
     </div>
   )
 }
