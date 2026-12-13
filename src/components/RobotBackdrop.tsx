@@ -85,15 +85,6 @@ function ParallelGripper() {
   )
 }
 
-function CopperPart() {
-  return (
-    <>
-      <path fill="var(--arm-accent)" d="M-12-7L-9-10H9L12-7V7L9 10H-9L-12 7Z" />
-      <circle r="4" fill="white" className="arm-fine" />
-    </>
-  )
-}
-
 function CollaborativeArm() {
   return (
     <svg className="arm-layout cobot" viewBox="0 0 332 708" focusable="false">
@@ -144,7 +135,8 @@ function CollaborativeArm() {
               of the open arm. Once the jaws close it follows the elbow. */}
           <g className="workpiece" transform="rotate(10)">
             <g transform="translate(186 -95) rotate(80) translate(121.5 0)">
-              <CopperPart />
+              <path fill="var(--arm-accent)" d="M-12-7L-9-10H9L12-7V7L9 10H-9L-12 7Z" />
+              <circle r="4" fill="white" className="arm-fine" />
             </g>
           </g>
           <g transform="rotate(-43)"><LinkTube length={204} width={46} /></g>
@@ -172,18 +164,28 @@ function Ponyu() {
       <g className="arm-guides">
         <path d="M26 117H315M128 416V454M282 392V454M14 422H320" strokeDasharray="15 5 2 5" />
         <path d="M110 422H307M112 416L100 428M303 416L291 428M267 72H285M276 63V81" />
-        <path d="M96 10A166 166 0 0 0 128 253M255 148A152 152 0 0 1 240 402" strokeDasharray="4 6" />
+        <path d="M85 83A124 124 0 0 0 53 207M255 148A152 152 0 0 1 240 402" strokeDasharray="4 6" />
       </g>
-      <image href="./ponyu.webp" x="64" y="90" width="240" height="360" />
-      {/* Rotate around the centre of the guide arc. At -36° the part
-          reaches the tip of Ponyu's raised paw. */}
-      <g transform="translate(223 117)">
-        <g className="ponyu-toy">
-          <g transform="translate(-166 0)">
-            <CopperPart />
-          </g>
+      {/* Work in the original illustration's coordinates. The small face
+          details share the same soft edge and never move the silhouette. */}
+      <svg x="48" y="80" width="248" height="372" viewBox="0 0 1024 1536">
+        <defs>
+          <radialGradient id="ponyu-edge">
+            <stop offset="75%" stopColor="white" />
+            <stop offset="100%" stopColor="white" stopOpacity="0" />
+          </radialGradient>
+          <mask id="ponyu-blend" maskContentUnits="objectBoundingBox">
+            <circle cx=".5" cy=".5" r=".5" fill="url(#ponyu-edge)" stroke="none" />
+          </mask>
+        </defs>
+        <image href="./ponyu.webp" width="1024" height="1536" />
+        <g className="ponyu-face">
+          <image className="ponyu-squint" href="./ponyu-squint.webp" x="414" y="300" width="200" height="160" />
+          <image className="ponyu-wink" href="./ponyu-wink.webp" x="414" y="300" width="200" height="160" />
+          <image className="ponyu-tongue" href="./ponyu-tongue.webp" x="292" y="398" width="124" height="100" />
+          <image className="ponyu-lick" href="./ponyu-lick.webp" x="284" y="348" width="160" height="160" />
         </g>
-      </g>
+      </svg>
     </svg>
   )
 }

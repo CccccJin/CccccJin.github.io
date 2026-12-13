@@ -57,25 +57,56 @@
 }
 
 .ponyu .arm-guides { opacity: 0.65; }
-.ponyu-toy { transform: rotate(8deg); }
+.ponyu-face image {
+  mask: url(#ponyu-blend);
+  opacity: 0;
+}
 
 .arm-fine { stroke-width: 1; }
 .arm-guides { stroke-width: 1; stroke: var(--arm-guides); }
 .arm-accent { stroke: var(--arm-accent); stroke-width: 3; }
 
 @supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ponyu-face image {
+      animation: ponyu-squint step-end both;
+      animation-timeline: scroll(root);
+      animation-range: 0px var(--ponyu-span, 100%);
+    }
+    .ponyu-face .ponyu-wink { animation-name: ponyu-wink; }
+    .ponyu-face .ponyu-tongue { animation-name: ponyu-tongue; }
+    .ponyu-face .ponyu-lick { animation-name: ponyu-lick; }
+  }
+
   @media (min-width: 1180px) and (prefers-reduced-motion: no-preference) {
     .arm-layout .elbow,
     .arm-layout .workpiece,
-    .arm-layout .jaw,
-    .ponyu-toy {
+    .arm-layout .jaw {
       animation: arm-reach ease-in-out both;
       animation-timeline: scroll(root);
     }
     .arm-layout .workpiece { animation-name: arm-align; }
     .arm-layout .jaw { animation-name: arm-grasp; }
-    .ponyu-toy { animation-name: ponyu-tap; }
   }
+}
+
+/* A single wink and a nose lick, always with at least one open eye.
+   Step between drawings so an open pupil never shows through a closed lid. */
+@keyframes ponyu-squint {
+  0%, 18%, 34%, 100% { opacity: 0; }
+  14%, 30% { opacity: 1; }
+}
+@keyframes ponyu-wink {
+  0%, 30%, 100% { opacity: 0; }
+  18% { opacity: 1; }
+}
+@keyframes ponyu-tongue {
+  0%, 58%, 82%, 100% { opacity: 0; }
+  49%, 72% { opacity: 1; }
+}
+@keyframes ponyu-lick {
+  0%, 72%, 100% { opacity: 0; }
+  58% { opacity: 1; }
 }
 
 @keyframes arm-reach {
@@ -93,14 +124,6 @@
   55%, 100% { transform: translateY(-8px); }
 }
 
-/* The copper part drops onto the paw and springs back up. */
-@keyframes ponyu-tap {
-  0% { transform: rotate(8deg); animation-timing-function: ease-in; }
-  46%, 53% { transform: rotate(-36deg); animation-timing-function: ease-out; }
-  88% { transform: rotate(12deg); animation-timing-function: ease-in; }
-  100% { transform: rotate(8deg); }
-}
-
 /* Narrower screens have room beside the title or the portrait instead. */
 @media (max-width: 1179px) {
   .robot-backdrop {
@@ -115,12 +138,17 @@
     top: 48%;
     transform: translateY(-50%) rotate(90deg);
   }
-  .ponyu { opacity: 0.67; }
+  /* Here the illustration scrolls away with the header. */
+  .ponyu {
+    --ponyu-span: 180px;
+    opacity: 0.67;
+  }
 }
 
 /* Centre the kitten between the name and the language switch. */
 @media (719px < width <= 1179px) {
   .ponyu {
+    --ponyu-span: 64px;
     top: 48%;
     width: 80px;
     right: calc(25% - 91px);
