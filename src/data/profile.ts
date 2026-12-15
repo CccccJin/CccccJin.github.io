@@ -56,6 +56,13 @@ export type NewsItem = {
 
 export const news: NewsItem[] = [
   {
+    date: '09/2026',
+    text: {
+      en: 'Joined the startup PAQ Lab as a Graduate Engineer.',
+      zh: '加入初创公司 PAQ Lab，担任 Graduate Engineer。',
+    },
+  },
+  {
     date: '08/2026',
     text: {
       en: 'Took part in the AI Hackathon 2026 at AUT South Campus.',
