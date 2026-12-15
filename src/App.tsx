@@ -3,8 +3,8 @@ import { LocaleContext, ui, type Locale } from './i18n'
 import { Footer } from './components/Footer'
 import { Gallery } from './components/Gallery'
 import { Header } from './components/Header'
+import { ParticleBackdrop } from './components/ParticleBackdrop'
 import { ProjectCard } from './components/ProjectCard'
-import { RobotBackdrop } from './components/RobotBackdrop'
 import { Section } from './components/Section'
 import { news, profile } from './data/profile'
 import { projects } from './data/projects'
@@ -30,7 +30,7 @@ function App() {
 
   return (
     <LocaleContext.Provider value={locale}>
-      <RobotBackdrop />
+      <ParticleBackdrop />
       <div className="page">
         <button
           type="button"
