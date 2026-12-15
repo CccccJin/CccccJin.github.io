@@ -31,6 +31,8 @@ export const ui = {
   previous: { en: 'Previous photo', zh: '上一张' },
   next: { en: 'Next photo', zh: '下一张' },
   stack: { en: 'Stack', zh: '技术栈' },
+  abstract: { en: 'Abstract', zh: '查看摘要' },
+  hideAbstract: { en: 'Hide abstract', zh: '收起摘要' },
   email: { en: 'Email', zh: '邮箱' },
   video: { en: 'Demo video', zh: '演示视频' },
   toggleLabel: { en: '中文', zh: 'English' },

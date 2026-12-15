@@ -1,4 +1,4 @@
-import { Fragment } from 'react'
+import { Fragment, useId, useState } from 'react'
 import { ui, useLocale } from '../i18n'
 import type { Project } from '../data/projects'
 import { LazyVideo } from './LazyVideo'
@@ -9,6 +9,8 @@ type ProjectCardProps = {
 
 export function ProjectCard({ project }: ProjectCardProps) {
   const locale = useLocale()
+  const abstractId = useId()
+  const [showAbstract, setShowAbstract] = useState(false)
 
   return (
     <article className="pub-entry">
@@ -54,17 +56,33 @@ export function ProjectCard({ project }: ProjectCardProps) {
           </span>
         </p>
 
-        {(project.links.length > 0 || project.note) && (
+        {(project.links.length > 0 || project.abstract || project.note) && (
           <p className="pub-links">
             {project.links.map((link) => (
               <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
                 {link.label[locale]}
               </a>
             ))}
+            {project.abstract && (
+              <button
+                type="button"
+                aria-expanded={showAbstract}
+                aria-controls={abstractId}
+                onClick={() => setShowAbstract((open) => !open)}
+              >
+                {showAbstract ? ui.hideAbstract[locale] : ui.abstract[locale]}
+              </button>
+            )}
             {project.note && <i className="pub-note">{project.note[locale]}</i>}
           </p>
         )}
       </div>
+
+      {project.abstract && (
+        <p className="pub-abstract" id={abstractId} hidden={!showAbstract}>
+          {project.abstract[locale]}
+        </p>
+      )}
     </article>
   )
 }

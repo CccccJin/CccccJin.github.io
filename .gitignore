@@ -25,6 +25,7 @@ dist-ssr
 *.sln
 *.sw?
 /demo.mp4
+/demo (1).mp4
 
 # full-size source recordings and covers — web-sized versions live in public/
 /demo/

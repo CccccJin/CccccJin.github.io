@@ -122,7 +122,8 @@ a:focus-visible {
   text-decoration-color: currentColor;
 }
 
-a:focus-visible {
+a:focus-visible,
+.pub-links button:focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 2px;
 }
@@ -216,7 +217,7 @@ dd {
 }
 
 .profile-links a + a::before,
-.pub-links a + a::before {
+.pub-links a + :is(a, button)::before {
   content: '';
   display: inline-block;
   vertical-align: -0.08em;
@@ -317,7 +318,7 @@ dt {
 .pub-entry {
   display: grid;
   grid-template-columns: 34% minmax(0, 1fr);
-  gap: 32px;
+  gap: 12px 32px;
   align-items: center;
 }
 
@@ -421,7 +422,30 @@ dt {
   font-weight: 600;
 }
 
-.pub-links a + .pub-note { margin-left: 0.8em; }
+.pub-links button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pub-links a + button { margin-left: 0.7em; }
+.pub-links a + button::before { margin-left: 0; }
+
+.pub-links button:hover,
+.pub-links button:focus-visible { color: var(--link-hover); }
+
+.pub-abstract {
+  grid-column: 1 / -1;
+  padding-left: 1em;
+  border-left: 2px solid var(--line);
+}
+
+.pub-links :is(a, button) + .pub-note { margin-left: 0.8em; }
 .pub-note:lang(zh-CN) { font-style: normal; }
 
 /* ---------------------------------------------------------------------------
@@ -884,7 +908,7 @@ dt {
   .profile-links a + a::before { margin-inline: 0.55em; }
   .bio p { line-height: 1.64; }
   .bio dl { column-gap: 14px; }
-  .pub-entry { align-items: start; gap: 24px; }
+  .pub-entry { align-items: start; column-gap: 24px; }
 }
 
 /* On tablets, keep the portrait next to the introduction and let the

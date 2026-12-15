@@ -1,3 +1,4 @@
+import actRlMarkdown from '../../ACT+RL_project_summary.md?raw'
 import type { Localized } from '../i18n'
 
 export type ProjectLink = {
@@ -24,6 +25,7 @@ export type Project = {
     alt: Localized
   }
   tagline: Localized
+  abstract?: Localized
   tech: string[]
   links: ProjectLink[]
   /** Shown when code cannot be public (research / internal work). */
@@ -32,8 +34,39 @@ export type Project = {
   hidden?: boolean
 }
 
+// The source note contains a single Markdown heading followed by plain text.
+const [actRlTitle, ...actRlBody] = actRlMarkdown.trim().replace(/^# /, '').split(/\r?\n/)
+const actRlVideo = './videos/act-rl.mp4'
+
 /** Every project ever listed, including the hidden ones. */
 export const allProjects: Project[] = [
+  {
+    title: {
+      en: actRlTitle,
+      zh: 'ACT + RL · 机械臂抓空后的自主恢复',
+    },
+    thumb: 'ACT + RL',
+    hue: 170,
+    video: {
+      src: actRlVideo,
+      poster: './videos/act-rl-poster.jpg',
+    },
+    tagline: {
+      en: 'After missing the cube, the arm realigns and tries again. Across 216 held-out scenes, drop-free recovery rose from 61.0% to 65.0% with a learned pause before lifting. A fixed pause yielded 65.1%.',
+      zh: '机械臂抓空后会重新对准方块，再抓一次。在 216 个仿真测试场景中，模型自主选择抬升时机后，无掉落恢复率从 61.0% 升至 65.0%。固定等待时为 65.1%。',
+    },
+    abstract: {
+      en: actRlBody.join('\n').trim(),
+      zh: '如果只看过成功的示范，机械臂即使抓空了，也可能照常把空夹爪移到托盘上方。我们在 MuJoCo 中保持 ACT（Action Chunking with Transformers）策略的参数不变，研究能否用残差强化学习让机械臂在抓空后自主重试。系统将夹爪的实际闭合程度与上一条指令对比，判断是否抓空。一旦抓空，视觉控制器就会重新张开夹爪，对准方块。我们用近端策略优化（PPO）训练残差策略，让它在限定范围内微调横向位置，也可以将抬升动作推迟 0.8 秒。训练时，方块中途未掉落且成功放入托盘可获得奖励，掉落和急停则受到惩罚。在 216 个未参与训练的抓空场景中，由模型决定是否等待，重试后成功放置且中途未掉落的比例从 61.0% 提高到 65.0%。固定等待时，这一比例为 65.1%。即使第二次抓取成功，搬运仍是难点。',
+    },
+    tech: ['MuJoCo', 'ACT', 'PPO', 'Residual RL'],
+    links: [
+      {
+        label: { en: 'demo', zh: '演示视频' },
+        href: actRlVideo,
+      },
+    ],
+  },
   {
     title: {
       en: 'SO-ARM101: Robot Learning from Teleoperation to VLA Fine-Tuning',
