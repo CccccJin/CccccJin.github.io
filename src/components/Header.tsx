@@ -22,6 +22,9 @@ function BioEnglish() {
         validating YOLOv8 pipelines for intelligent transport systems, and at Cloudcell building a
         similarity-search platform over millions of ChEMBL compounds.
       </p>
+      <p>
+        After that, I joined biotech startup PAQ Laboratory and single-handedly built its AI-powered imaging system from scratch.
+      </p>
       {/* Temporarily hidden: pre-New Zealand field service experience.
       <p>
         Before moving to New Zealand, I spent five years as a field service engineer at{' '}
@@ -57,6 +60,9 @@ function BioChinese() {
         </a>{' '}
         实习，验证用于智能交通的 YOLOv8 视觉管线，也在 Cloudcell
         参与搭建了覆盖数百万种 ChEMBL 化合物的药物相似性检索平台。
+      </p>
+      <p>
+        之后，我加入了生物科技初创公司 PAQ Laboratory，从零开始独立开发了公司的 AI 成像系统。
       </p>
       {/* Temporarily hidden: pre-New Zealand field service experience.
       <p>
