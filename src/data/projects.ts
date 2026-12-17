@@ -43,7 +43,7 @@ export const allProjects: Project[] = [
   {
     title: {
       en: actRlTitle,
-      zh: 'SOARM101: ACT + RL · 机械臂抓空后的自主恢复',
+      zh: 'SO-ARM101: ACT + RL · 机械臂抓空后的自主恢复',
     },
     thumb: 'ACT + RL',
     hue: 170,
