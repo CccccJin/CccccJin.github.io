@@ -66,6 +66,10 @@ export const allProjects: Project[] = [
         href: actRlVideo,
       },
     ],
+    note: {
+      en: 'Aug 2026 – present',
+      zh: '2026 年 8 月至今',
+    },
   },
   {
     title: {
@@ -94,8 +98,8 @@ export const allProjects: Project[] = [
     ],
     links: [],
     note: {
-      en: 'Personal research project, Mar 2026 – present.',
-      zh: '个人研究项目，2026 年 3 月至今。',
+      en: 'Personal research project, Mar 2026 – Aug 2026.',
+      zh: '个人研究项目，2026 年 3 月至 8 月。',
     },
   },
   {
